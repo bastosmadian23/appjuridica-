@@ -99,6 +99,10 @@ export class RepositorioLocal implements Repositorio {
     this.guardar();
   }
 
+  estaVacio(): boolean {
+    return NOMBRES_TABLAS.every((t) => this.datos[t].length === 0);
+  }
+
   /** Reemplaza todo (lo usan los datos de ejemplo y el borrado total). */
   reemplazarTodo(datos: Datos) {
     this.datos = structuredClone(datos);

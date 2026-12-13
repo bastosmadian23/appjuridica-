@@ -77,7 +77,7 @@ export default function Ajustes() {
 
   async function cargarEjemplo() {
     if (!(repo instanceof RepositorioLocal)) return;
-    if (datos.causas.length && !confirmar('Esto reemplaza tus datos locales por datos de ejemplo. ¿Seguir?')) return;
+    if (datos.causas.length && !await confirmar('Esto reemplaza tus datos locales por datos de ejemplo. ¿Seguir?')) return;
     repo.reemplazarTodo(datosDeEjemplo());
     await recargar();
     avisar('Datos de ejemplo cargados');
@@ -85,7 +85,7 @@ export default function Ajustes() {
 
   async function borrarTodoLocal() {
     if (!(repo instanceof RepositorioLocal)) return;
-    if (!confirmar('¿Borrar todos los datos guardados en este dispositivo? Exportá un Excel antes si los querés conservar.')) return;
+    if (!await confirmar('¿Borrar todos los datos guardados en este dispositivo? Exportá un Excel antes si los querés conservar.')) return;
     repo.reemplazarTodo({ clientes: [], causas: [], eventos: [], honorarios: [], pagos: [], dias_inhabiles: [] });
     await recargar();
     avisar('Datos borrados');

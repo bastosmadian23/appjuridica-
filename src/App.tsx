@@ -4,8 +4,9 @@ import { ProveedorDatos, useDatos } from './state/datos';
 import { ProveedorSesion, useSesion } from './state/sesion';
 import { RepositorioLocal, RepositorioSupabase, type Repositorio } from './lib/repo';
 import { supabase } from './lib/supabase';
+import { datosDeEjemplo } from './lib/demo';
 import { revisarYAvisar } from './lib/avisos';
-import { Icono } from './components/ui';
+import { Confirmador, Icono } from './components/ui';
 import Hoy from './pages/Hoy';
 import Agenda from './pages/Agenda';
 import Calculadora from './pages/Calculadora';
@@ -87,6 +88,7 @@ function Estructura() {
         )}
       </main>
       <Avisos />
+      <Confirmador />
       <RevisorDeVencimientos />
     </div>
   );
@@ -95,7 +97,12 @@ function Estructura() {
 function ConRepositorio() {
   const { usuario, estudioId, cargando, error } = useSesion();
   const repo: Repositorio | null = useMemo(() => {
-    if (!supabase) return new RepositorioLocal();
+    if (!supabase) {
+      const local = new RepositorioLocal();
+      // En la demo pública (VITE_DEMO=1) se arranca con datos de ejemplo.
+      if (import.meta.env.VITE_DEMO === '1' && local.estaVacio()) local.reemplazarTodo(datosDeEjemplo());
+      return local;
+    }
     return estudioId ? new RepositorioSupabase(supabase, estudioId) : null;
   }, [estudioId]);
 

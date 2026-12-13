@@ -103,7 +103,7 @@ export function DetalleCausa() {
   const honorarios = datos.honorarios.filter((h) => h.causa_id === causa.id);
 
   async function eliminar() {
-    if (!confirmar(`¿Borrar la causa "${causa!.caratula}" con su agenda? Esta acción no se puede deshacer.`)) return;
+    if (!await confirmar(`¿Borrar la causa "${causa!.caratula}" con su agenda? Esta acción no se puede deshacer.`)) return;
     await borrar('causas', causa!.id);
     avisar('Causa borrada');
     navegar('/causas');

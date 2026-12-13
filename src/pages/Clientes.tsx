@@ -89,7 +89,7 @@ export function DetalleCliente() {
   }
 
   async function eliminar() {
-    if (!confirmar(`¿Borrar a ${cliente!.nombre}? Sus causas quedan, pero sin cliente asignado.`)) return;
+    if (!await confirmar(`¿Borrar a ${cliente!.nombre}? Sus causas quedan, pero sin cliente asignado.`)) return;
     await borrar('clientes', cliente!.id);
     avisar('Cliente borrado');
     navegar('/clientes');

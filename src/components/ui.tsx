@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 
 // ---------------------------------------------------------------- Íconos (trazo, sin emojis)
 
@@ -137,6 +137,39 @@ export function urgenciaDe(diasHabilesQueFaltan: number, fecha: string, hoy: str
   return 'tranquilo';
 }
 
-export function confirmar(texto: string): boolean {
-  return window.confirm(texto);
+// ---------------------------------------------------------------- Confirmaciones
+// Diálogo propio en lugar de window.confirm: se ve igual en todos los dispositivos
+// y funciona también cuando la app corre dentro de un marco.
+
+type Pedido = { texto: string; resolver(ok: boolean): void };
+let mostrarPedido: ((p: Pedido) => void) | null = null;
+
+export function confirmar(texto: string): Promise<boolean> {
+  return new Promise((resolver) => {
+    if (mostrarPedido) mostrarPedido({ texto, resolver });
+    else resolver(window.confirm(texto));
+  });
+}
+
+export function Confirmador() {
+  const [pedido, setPedido] = useState<Pedido | null>(null);
+  useEffect(() => {
+    mostrarPedido = setPedido;
+    return () => { mostrarPedido = null; };
+  }, []);
+  const cerrar = (ok: boolean) => {
+    pedido?.resolver(ok);
+    setPedido(null);
+  };
+  return (
+    <Modal titulo="Confirmar" abierto={!!pedido} alCerrar={() => cerrar(false)}>
+      <div className="form">
+        <p>{pedido?.texto}</p>
+        <div className="acciones-form">
+          <button type="button" className="boton secundario" onClick={() => cerrar(false)}>Cancelar</button>
+          <button type="button" className="boton peligro-lleno" onClick={() => cerrar(true)} autoFocus>Sí, seguir</button>
+        </div>
+      </div>
+    </Modal>
+  );
 }

@@ -31,7 +31,7 @@ export default function Honorarios() {
   const cobradoMes = datos.pagos.filter((p) => p.fecha.startsWith(mesActual)).reduce((a, p) => a + Number(p.monto), 0);
 
   async function eliminar(h: Honorario) {
-    if (!confirmar(`¿Borrar "${h.concepto}" y sus pagos registrados?`)) return;
+    if (!await confirmar(`¿Borrar "${h.concepto}" y sus pagos registrados?`)) return;
     await borrar('honorarios', h.id);
     avisar('Honorarios borrados');
   }
@@ -99,7 +99,7 @@ export default function Honorarios() {
                           <span>{fechaCorta(p.fecha)} · {MEDIOS_PAGO.find((m) => m.valor === p.medio)?.nombre}{p.nota ? ` · ${p.nota}` : ''}</span>
                           <span>{pesos(Number(p.monto))}
                             <button type="button" className="boton-icono" aria-label="Borrar pago"
-                              onClick={async () => { if (confirmar('¿Borrar este pago?')) { await borrar('pagos', p.id); avisar('Pago borrado'); } }}>
+                              onClick={async () => { if (await confirmar('¿Borrar este pago?')) { await borrar('pagos', p.id); avisar('Pago borrado'); } }}>
                               <Icono nombre="basura" tam={16} />
                             </button>
                           </span>
