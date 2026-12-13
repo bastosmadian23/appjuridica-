@@ -3,8 +3,6 @@
 -- como titular; más adelante se pueden sumar miembros al mismo estudio.
 -- La seguridad (RLS) garantiza que cada usuario sólo vea los datos de sus estudios.
 
-create extension if not exists pgcrypto;
-
 -- ------------------------------------------------------------------ Estudios y miembros
 
 create table public.estudios (
