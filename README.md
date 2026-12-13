@@ -39,6 +39,12 @@ npm test           # pruebas de plazos, feriados, cuotas y WhatsApp
 npm run build      # genera dist/ para publicar en cualquier hosting estático
 ```
 
+## Publicación
+
+Cada cambio en `main` corre las pruebas y publica la app en GitHub Pages
+(`.github/workflows/publicar.yml`), conectada al proyecto de Supabase `expediente-abogados`
+(región São Paulo). La dirección queda en https://bastosmadian23.github.io/appjuridica-/.
+
 ## Conectar Supabase
 
 1. Creá un proyecto en [supabase.com](https://supabase.com).
