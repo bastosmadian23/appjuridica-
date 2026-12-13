@@ -36,7 +36,13 @@ export default function Ingresar() {
       }
     } catch (err) {
       const t = err instanceof Error ? err.message : 'Algo salió mal';
-      setMensaje({ texto: t === 'Invalid login credentials' ? 'Email o contraseña incorrectos.' : t, error: true });
+      const traducido =
+        t === 'Invalid login credentials' ? 'Email o contraseña incorrectos.'
+          : t === 'Email not confirmed' ? 'Todavía no confirmaste tu email. Revisá tu casilla.'
+            : t === 'Failed to fetch' ? 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'
+              : t === 'User already registered' ? 'Ya hay una cuenta con ese email. Probá entrar.'
+                : t;
+      setMensaje({ texto: traducido, error: true });
     } finally {
       setEnviando(false);
     }
